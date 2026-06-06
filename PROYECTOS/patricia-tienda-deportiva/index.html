@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIVA — Moda Deportiva Femenina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rust: '#B5452D',
+            'rust-light': '#C85A40',
+            cream: '#F7F3EE',
+            oat: '#EDE9E3',
+            charcoal: '#1A1A1A',
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    .ticker-track {
+      display: flex;
+      animation: ticker 24s linear infinite;
+      width: max-content;
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .product-card img {
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .cart-sidebar {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .cart-sidebar.open {
+      transform: translateX(0);
+    }
+
+    .overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .size-btn.selected {
+      background: #1A1A1A;
+      color: #fff;
+      border-color: #1A1A1A;
+    }
+
+    .nav-shadow {
+      box-shadow: 0 2px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    #navbar {
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    #navbar .nav-item,
+    #navbar .nav-icon {
+      color: #fff;
+      transition: color 0.35s ease, opacity 0.2s ease;
+    }
+
+    #navbar .nav-item:hover,
+    #navbar .nav-icon:hover {
+      opacity: 0.65;
+    }
+
+    #navbar.nav-scrolled {
+      background: #fff;
+      box-shadow: 0 2px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    #navbar.nav-scrolled .nav-item,
+    #navbar.nav-scrolled .nav-icon {
+      color: #1A1A1A;
+    }
+
+    .add-btn {
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .product-card:hover .add-btn {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .add-btn {
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    /* WhatsApp pulse ring */
+    .wa-btn::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: #25D366;
+      opacity: 0;
+      animation: wa-pulse 2.5s ease-out infinite;
+    }
+    @keyframes wa-pulse {
+      0%   { transform: scale(0.9); opacity: 0.5; }
+      70%  { transform: scale(1.35); opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* Smooth section entries */
+    section { position: relative; }
+  </style>
+</head>
+
+<body class="font-sans bg-white text-charcoal">
+
+  <!-- ============================================================
+     ANNOUNCEMENT BAR
+============================================================ -->
+  <div class="bg-charcoal text-white text-[11px] py-2.5 overflow-hidden select-none">
+    <div class="ticker-track">
+      <span class="px-10 font-medium tracking-wider">✦ ENVÍOS A TODO EL PAÍS</span>
+      <span class="px-10 font-medium tracking-wider">✦ NUEVA COLECCIÓN DISPONIBLE</span>
+      <span class="px-10 font-medium tracking-wider">✦ PEDIDOS COORDINADOS POR WHATSAPP</span>
+      <span class="px-10 font-medium tracking-wider">✦ TALLES XS — XL</span>
+      <span class="px-10 font-medium tracking-wider">✦ CAMBIOS Y DEVOLUCIONES</span>
+      <span class="px-10 font-medium tracking-wider">✦ ENVÍOS A TODO EL PAÍS</span>
+      <span class="px-10 font-medium tracking-wider">✦ NUEVA COLECCIÓN DISPONIBLE</span>
+      <span class="px-10 font-medium tracking-wider">✦ PEDIDOS COORDINADOS POR WHATSAPP</span>
+      <span class="px-10 font-medium tracking-wider">✦ TALLES XS — XL</span>
+      <span class="px-10 font-medium tracking-wider">✦ CAMBIOS Y DEVOLUCIONES</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     NAVBAR
+============================================================ -->
+  <nav id="navbar" class="sticky top-0 z-50">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-10">
+      <div class="flex items-center justify-between h-[68px]">
+
+        <!-- Logo -->
+        <a href="#" class="shrink-0">
+          <span class="text-[22px] font-black tracking-tight nav-item leading-none">VIVA<span
+              class="font-light text-rust">.</span></span>
+        </a>
+
+        <!-- Desktop nav — centered absolute -->
+        <div
+          class="hidden md:flex items-center gap-9 text-[11px] font-bold tracking-[0.18em] uppercase absolute left-1/2 -translate-x-1/2">
+          <a href="#" class="nav-item">Inicio</a>
+
+          <!-- Dropdown: Productos -->
+          <div class="relative group">
+            <button class="nav-item flex items-center gap-1.5">
+              PRODUCTOS
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div
+              class="absolute top-full left-0 mt-4 w-44 bg-white border border-gray-100 shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50">
+              <a href="#"
+                class="block px-5 py-3 text-[11px] tracking-widest uppercase font-bold text-charcoal hover:bg-cream hover:text-rust transition-colors border-b border-gray-50">Remeras</a>
+              <a href="#"
+                class="block px-5 py-3 text-[11px] tracking-widest uppercase font-bold text-charcoal hover:bg-cream hover:text-rust transition-colors border-b border-gray-50">Calzas</a>
+              <a href="#"
+                class="block px-5 py-3 text-[11px] tracking-widest uppercase font-bold text-charcoal hover:bg-cream hover:text-rust transition-colors border-b border-gray-50">Conjuntos</a>
+              <a href="#"
+                class="block px-5 py-3 text-[11px] tracking-widest uppercase font-bold text-charcoal hover:bg-cream hover:text-rust transition-colors border-b border-gray-50">Camperas</a>
+              <a href="#"
+                class="block px-5 py-3 text-[11px] tracking-widest uppercase font-bold text-charcoal hover:bg-cream hover:text-rust transition-colors">Shorts</a>
+            </div>
+          </div>
+
+          <a href="#nosotros" class="nav-item">Shop The Look</a>
+          <a href="#nosotros" class="nav-item">Contacto</a>
+        </div>
+
+        <!-- Right icons -->
+        <div class="flex items-center gap-4 md:gap-5">
+          <button class="hidden md:block p-1 nav-icon" aria-label="Buscar">
+            <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+
+          <button class="hidden md:block p-1 nav-icon" aria-label="Mi cuenta">
+            <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z" />
+            </svg>
+          </button>
+
+          <button onclick="toggleCart()" class="relative p-1 nav-icon" aria-label="Carrito">
+            <svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="cart-badge"
+              class="absolute -top-1 -right-1 w-[18px] h-[18px] bg-rust text-white text-[9px] rounded-full flex items-center justify-center font-black hidden">0</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" class="md:hidden p-1 nav-icon" aria-label="Menú">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+      <div class="px-6 py-5 flex flex-col gap-1 text-[11px] font-bold tracking-widest uppercase">
+        <a href="#" class="py-3 border-b border-gray-50 text-charcoal hover:text-rust transition-colors">Inicio</a>
+        <a href="#novedades" class="py-3 border-b border-gray-50 text-charcoal hover:text-rust transition-colors"
+          onclick="toggleMobileMenu()">Productos</a>
+        <a href="#" class="py-3 border-b border-gray-50 text-charcoal hover:text-rust transition-colors">Shop The
+          Look</a>
+        <a href="#nosotros" class="py-3 text-charcoal hover:text-rust transition-colors"
+          onclick="toggleMobileMenu()">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+     HERO — CAROUSEL
+============================================================ -->
+  <section class="relative w-full overflow-hidden select-none"
+    style="margin-top: -68px; height: clamp(560px, 95vh, 1000px);">
+
+    <!-- Slides track -->
+    <div id="hero-slides" class="flex h-full transition-transform duration-700 ease-in-out"></div>
+
+    <!-- Gradient overlay bottom -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none"></div>
+    <!-- Gradient overlay top — matches announcement bar so nav items son legibles -->
+    <div class="absolute inset-0 bg-gradient-to-b from-[#1A1A1A]/85 via-[#1A1A1A]/25 to-transparent pointer-events-none" style="height: 35%;"></div>
+
+    <!-- Text content -->
+    <div class="absolute bottom-0 left-0 p-8 md:p-14 lg:p-20 text-white z-10">
+      <p id="hero-label" class="text-[10px] font-bold tracking-[0.25em] uppercase mb-3 opacity-70"></p>
+      <h1 id="hero-title" class="text-5xl md:text-6xl lg:text-7xl font-black leading-[0.9] mb-7"></h1>
+      <a href="#novedades"
+        class="inline-flex items-center gap-2 bg-white text-charcoal text-xs font-bold px-7 py-4 hover:bg-rust hover:text-white transition-colors tracking-wider">
+        VER COLECCIÓN
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Prev arrow -->
+    <button onclick="heroSlide(-1)"
+      class="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-13 md:h-13 bg-white/20 hover:bg-white/40 backdrop-blur-sm flex items-center justify-center transition-colors">
+      <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <!-- Next arrow -->
+    <button onclick="heroSlide(1)"
+      class="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-13 md:h-13 bg-white/20 hover:bg-white/40 backdrop-blur-sm flex items-center justify-center transition-colors">
+      <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+
+    <!-- Dash indicators -->
+    <div id="hero-dots"
+      class="absolute bottom-8 right-8 md:bottom-14 md:right-14 lg:bottom-20 lg:right-20 flex gap-2 z-10"></div>
+
+  </section>
+
+  <!-- ============================================================
+     TRUST BAR
+============================================================ -->
+  <section class="bg-cream border-y border-oat">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-5">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 md:divide-x divide-oat">
+
+        <div class="flex items-center gap-3 justify-center md:px-6">
+          <svg class="w-5 h-5 text-rust shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+          </svg>
+          <div>
+            <p class="text-xs font-bold leading-tight">Envíos a todo el país</p>
+            <p class="text-[11px] text-gray-500">Correo + moto</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 justify-center md:px-6">
+          <svg class="w-5 h-5 text-rust shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          <div>
+            <p class="text-xs font-bold leading-tight">Pedidos por WhatsApp</p>
+            <p class="text-[11px] text-gray-500">Respuesta rápida</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 justify-center md:px-6">
+          <svg class="w-5 h-5 text-rust shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <p class="text-xs font-bold leading-tight">Calidad garantizada</p>
+            <p class="text-[11px] text-gray-500">Telas premium</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 justify-center md:px-6">
+          <svg class="w-5 h-5 text-rust shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <div>
+            <p class="text-xs font-bold leading-tight">Cambios sin drama</p>
+            <p class="text-[11px] text-gray-500">Te ayudamos siempre</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     NEW ARRIVALS
+============================================================ -->
+  <section id="novedades" class="max-w-7xl mx-auto px-4 md:px-6 py-14 md:py-20">
+    <div class="flex items-end justify-between mb-8 md:mb-10">
+      <div>
+        <p class="text-[10px] font-bold tracking-[0.25em] uppercase text-rust mb-2">Lo último</p>
+        <h2 class="text-3xl md:text-4xl font-black">Nuevos Ingresos</h2>
+      </div>
+      <a href="#"
+        class="hidden md:flex items-center gap-2 text-xs font-bold tracking-wider uppercase hover:text-rust transition-colors">
+        Ver todo
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5" id="new-arrivals-grid"></div>
+  </section>
+
+  <!-- ============================================================
+     CATEGORÍAS — MOSAICO
+============================================================ -->
+  <section class="max-w-7xl mx-auto px-4 md:px-6 pb-16 md:pb-24">
+    <div class="flex items-end justify-between mb-8 md:mb-10">
+      <div>
+        <p class="text-[10px] font-bold tracking-[0.25em] uppercase text-rust mb-2">Explorar</p>
+        <h2 class="text-3xl md:text-4xl font-black">Por categoría</h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-1">
+
+      <!-- Left: main tall -->
+      <div class="relative overflow-hidden group cursor-pointer h-[480px] md:h-[520px]">
+        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=900&h=1100&q=85"
+          alt="Conjuntos" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 flex items-end justify-between">
+          <div>
+            <p class="text-white/60 text-[10px] font-bold tracking-widest uppercase mb-1">Explorar</p>
+            <span class="text-white text-base font-black tracking-widest uppercase">Conjuntos</span>
+          </div>
+          <span class="text-white/70 text-lg font-light">→</span>
+        </div>
+      </div>
+
+      <!-- Right: 2×2 grid — heights calculated: (520 - 4px gap) / 2 = 258px each -->
+      <div class="grid grid-cols-2 gap-1">
+        <div class="relative overflow-hidden group cursor-pointer h-[236px] md:h-[258px]">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&h=600&q=80"
+            alt="Calzas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:from-black/40 transition-colors"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between">
+            <span class="text-white text-[11px] font-black tracking-widest uppercase">Calzas</span>
+            <span class="text-white/60 text-xs">→</span>
+          </div>
+        </div>
+        <div class="relative overflow-hidden group cursor-pointer h-[236px] md:h-[258px]">
+          <img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=600&h=600&q=80"
+            alt="Remeras" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:from-black/40 transition-colors"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between">
+            <span class="text-white text-[11px] font-black tracking-widest uppercase">Remeras</span>
+            <span class="text-white/60 text-xs">→</span>
+          </div>
+        </div>
+        <div class="relative overflow-hidden group cursor-pointer h-[236px] md:h-[258px]">
+          <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=600&h=600&q=80"
+            alt="Pantalones" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:from-black/40 transition-colors"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between">
+            <span class="text-white text-[11px] font-black tracking-widest uppercase">Pantalones</span>
+            <span class="text-white/60 text-xs">→</span>
+          </div>
+        </div>
+        <div class="relative overflow-hidden group cursor-pointer h-[236px] md:h-[258px]">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&h=600&q=80"
+            alt="Camperas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent group-hover:from-black/40 transition-colors"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between">
+            <span class="text-white text-[11px] font-black tracking-widest uppercase">Camperas</span>
+            <span class="text-white/60 text-xs">→</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+     PROMO BANNER
+============================================================ -->
+  <section class="relative bg-charcoal text-white overflow-hidden">
+    <!-- background image subtle -->
+    <div class="absolute inset-0 opacity-10">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1600&h=600&q=60"
+        class="w-full h-full object-cover" alt="">
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+      <div>
+        <p class="text-[10px] font-bold tracking-[0.25em] uppercase text-rust mb-4">Look completo</p>
+        <h2 class="text-4xl md:text-5xl lg:text-6xl font-black leading-[0.95] mb-6">Conjuntos<br>coordinados<br>desde $19.000</h2>
+        <p class="text-gray-400 leading-relaxed mb-8 max-w-sm text-sm">
+          Top + calza + shorts combinados. Diseñados para rendir en el entrenamiento y lucir perfectos todo el día.
+        </p>
+        <button onclick="openSizeModal(2)"
+          class="inline-flex items-center gap-2 bg-rust hover:bg-rust-light text-white px-10 py-4 font-black text-xs tracking-widest uppercase transition-colors">
+          QUIERO ESTE LOOK
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </button>
+      </div>
+      <div class="relative">
+        <img src="https://images.unsplash.com/photo-1541534741688-6078c8bfb703?auto=format&fit=crop&w=640&h=500&q=85"
+          alt="Conjuntos coordinados" class="w-full h-72 md:h-96 object-cover">
+        <div class="absolute -top-3 -left-3 bg-rust text-white px-4 py-3 hidden md:block">
+          <p class="text-2xl font-black leading-none">-20%</p>
+          <p class="text-[9px] font-bold tracking-widest uppercase mt-0.5">Transferencia</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     ABOUT / NOSOTROS
+============================================================ -->
+  <section id="nosotros" class="max-w-7xl mx-auto px-4 md:px-6 py-14 md:py-20">
+    <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+      <div class="relative">
+        <img src="https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=700&h=620&q=85"
+          alt="Sobre nosotros" class="w-full h-80 md:h-[440px] object-cover">
+        <div class="absolute -bottom-4 -right-4 bg-rust text-white p-5 hidden md:block">
+          <p class="text-3xl font-black leading-none">+5</p>
+          <p class="text-xs font-bold tracking-widest uppercase mt-1">Años en<br>el rubro</p>
+        </div>
+      </div>
+      <div>
+        <p class="text-[10px] font-bold tracking-[0.25em] uppercase text-rust mb-4">Quiénes somos</p>
+        <h2 class="text-3xl md:text-4xl font-black mb-6 leading-tight">Ropa que se mueve<br>con vos.</h2>
+        <p class="text-gray-600 leading-relaxed mb-4 text-sm">
+          Somos una tienda familiar especializada en ropa deportiva y urbana para mujeres. Cada prenda la elegimos
+          pensando en comodidad real, diseño actual y duración en el tiempo.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-8 text-sm">
+          Desde el gym hasta la calle, nuestra ropa acompaña cada momento. Trabajamos con talles XS al XL y enviamos a
+          todo el país.
+        </p>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4 mb-8 py-6 border-y border-oat">
+          <div class="text-center">
+            <p class="text-2xl font-black text-rust">500+</p>
+            <p class="text-[10px] font-bold tracking-wider uppercase mt-1 text-gray-500">Clientas</p>
+          </div>
+          <div class="text-center border-x border-oat">
+            <p class="text-2xl font-black text-rust">XS–XL</p>
+            <p class="text-[10px] font-bold tracking-wider uppercase mt-1 text-gray-500">Talles</p>
+          </div>
+          <div class="text-center">
+            <p class="text-2xl font-black text-rust">100%</p>
+            <p class="text-[10px] font-bold tracking-wider uppercase mt-1 text-gray-500">Respaldo</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="https://wa.me/5491135242557" target="_blank"
+            class="flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white px-7 py-4 font-bold text-xs tracking-widest uppercase transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            ESCRIBINOS
+          </a>
+          <a href="#novedades"
+            class="flex items-center justify-center gap-2 border-2 border-charcoal text-charcoal px-7 py-4 font-bold text-xs tracking-widest uppercase hover:bg-charcoal hover:text-white transition-colors">
+            VER ROPA
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+     FOOTER
+============================================================ -->
+  <footer class="bg-charcoal text-white pt-14 pb-6 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12">
+
+        <!-- Brand -->
+        <div class="col-span-2 md:col-span-1">
+          <div class="flex items-baseline gap-0.5 mb-4">
+            <span class="text-xl font-black tracking-tighter">VIVA</span>
+            <span class="text-xl font-light text-rust">.</span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">Ropa deportiva y urbana para mujeres que se mueven.</p>
+          <a href="https://wa.me/5491135242557" target="_blank"
+            class="inline-flex items-center gap-2 text-green-400 hover:text-green-300 text-sm font-bold transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            +54 9 11 3524-2557
+          </a>
+        </div>
+
+        <!-- Categorías -->
+        <div>
+          <h4 class="text-[10px] font-bold tracking-[0.25em] uppercase mb-5 text-gray-300">Categorías</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Remeras</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Calzas</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Conjuntos</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Camperas</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Shorts</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-rust font-bold">SALE</a></li>
+          </ul>
+        </div>
+
+        <!-- Info -->
+        <div>
+          <h4 class="text-[10px] font-bold tracking-[0.25em] uppercase mb-5 text-gray-300">Información</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li><a href="#nosotros" class="hover:text-white transition-colors">Sobre nosotros</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Guía de talles</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Envíos y cambios</a></li>
+            <li><a href="https://wa.me/5491135242557" target="_blank"
+                class="hover:text-white transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Redes + talles -->
+        <div>
+          <h4 class="text-[10px] font-bold tracking-[0.25em] uppercase mb-5 text-gray-300">Seguinos</h4>
+          <div class="flex gap-3 mb-6">
+            <a href="#"
+              class="w-9 h-9 border border-gray-700 flex items-center justify-center hover:border-rust hover:text-rust transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/5491135242557" target="_blank"
+              class="w-9 h-9 border border-gray-700 flex items-center justify-center hover:border-green-500 hover:text-green-500 transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+            </a>
+          </div>
+          <div>
+            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-2">Talles disponibles</p>
+            <div class="flex gap-1.5">
+              <span class="text-[10px] border border-gray-700 px-2 py-1 font-bold">XS</span>
+              <span class="text-[10px] border border-gray-700 px-2 py-1 font-bold">S</span>
+              <span class="text-[10px] border border-gray-700 px-2 py-1 font-bold">M</span>
+              <span class="text-[10px] border border-gray-700 px-2 py-1 font-bold">L</span>
+              <span class="text-[10px] border border-gray-700 px-2 py-1 font-bold">XL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-gray-600">
+        <p>© 2025 VIVA. Todos los derechos reservados.</p>
+        <p>Hecho con ♥ en Buenos Aires, Argentina</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+     WHATSAPP FLOATING BUTTON
+============================================================ -->
+  <a href="https://wa.me/5491135242557" target="_blank" rel="noopener"
+    class="wa-btn fixed bottom-6 right-6 z-40 w-[58px] h-[58px] rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform duration-200"
+    style="background: #25D366;"
+    aria-label="Contactar por WhatsApp">
+    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ============================================================
+     OVERLAY
+============================================================ -->
+  <div id="overlay" class="overlay fixed inset-0 bg-black/50 z-40" onclick="handleOverlayClick()"></div>
+
+  <!-- ============================================================
+     CART SIDEBAR
+============================================================ -->
+  <aside id="cart-sidebar"
+    class="cart-sidebar fixed top-0 right-0 h-full w-full md:w-[400px] bg-white z-50 flex flex-col shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+      <div class="flex items-center gap-3">
+        <h3 class="font-black text-base">Tu carrito</h3>
+        <span id="cart-count-label" class="text-xs text-gray-400"></span>
+      </div>
+      <button onclick="closeCart()" class="p-1 hover:text-rust transition-colors" aria-label="Cerrar carrito">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto px-5 no-scrollbar"></div>
+
+    <div id="cart-footer" class="hidden px-5 pb-6 pt-4 border-t border-gray-100 bg-white">
+      <div class="flex justify-between items-baseline mb-1">
+        <span class="text-xs text-gray-500 uppercase tracking-wider font-bold">Total estimado</span>
+        <span id="cart-total" class="text-2xl font-black">$0</span>
+      </div>
+      <p class="text-[11px] text-gray-400 mb-4 leading-relaxed">
+        Los precios son de referencia. El total final y el envío se coordina con nosotros por WhatsApp.
+      </p>
+      <button onclick="sendToWhatsApp()"
+        class="w-full bg-green-500 hover:bg-green-600 text-white py-4 font-black text-xs tracking-widest uppercase flex items-center justify-center gap-2 transition-colors mb-2">
+        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        ENVIAR PEDIDO POR WHATSAPP
+      </button>
+      <button onclick="clearCart()"
+        class="w-full text-xs text-gray-400 hover:text-rust py-2 transition-colors tracking-wider">
+        Vaciar carrito
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+     SIZE PICKER MODAL
+============================================================ -->
+  <div id="size-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/60" onclick="closeSizeModal()"></div>
+    <div class="relative bg-white w-full max-w-sm p-7 z-10 shadow-2xl">
+      <button onclick="closeSizeModal()"
+        class="absolute top-4 right-4 text-gray-400 hover:text-rust transition-colors p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="flex gap-4 mb-5">
+        <img id="modal-product-img" src="" alt="" class="w-16 h-20 object-cover bg-oat shrink-0">
+        <div>
+          <p id="modal-product-category" class="text-[10px] text-gray-400 uppercase tracking-widest mb-1"></p>
+          <p id="modal-product-name" class="font-black text-sm leading-tight mb-1"></p>
+          <p id="modal-product-price" class="text-rust font-bold text-lg"></p>
+        </div>
+      </div>
+
+      <p class="text-xs font-bold uppercase tracking-widest mb-3">Seleccioná tu talle</p>
+      <div id="modal-sizes" class="flex gap-2 flex-wrap mb-5"></div>
+
+      <button id="modal-confirm-btn" onclick="confirmAddToCart()"
+        class="w-full bg-charcoal text-white py-4 font-black text-xs tracking-widest uppercase transition-colors disabled:opacity-40 hover:bg-rust"
+        disabled>
+        AGREGAR AL CARRITO
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+  <script>
+
+    // ─── HERO CAROUSEL ───────────────────────────────────────────
+    const heroData = [
+      {
+        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1800&h=1000&q=85",
+        label: "Colección 2025",
+        title: "Move<br>with<br>Purpose."
+      },
+      {
+        image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1800&h=1000&q=85",
+        label: "Nuevos ingresos",
+        title: "Calzas<br>que te<br>mueven."
+      },
+      {
+        image: "https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=1800&h=1000&q=85",
+        label: "Conjuntos coordinados",
+        title: "Look<br>completo,<br>siempre."
+      },
+      {
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1800&h=1000&q=85",
+        label: "Temporada actual",
+        title: "Estilo<br>que no<br>para."
+      }
+    ];
+
+    let heroIndex = 0;
+    let heroTimer;
+
+    function initHeroCarousel() {
+      const track = document.getElementById('hero-slides');
+      const dotsEl = document.getElementById('hero-dots');
+
+      heroData.forEach((slide, i) => {
+        const div = document.createElement('div');
+        div.className = 'shrink-0 w-full h-full';
+        div.innerHTML = `<img src="${slide.image}" alt="${slide.label}" class="w-full h-full object-cover">`;
+        track.appendChild(div);
+
+        const dot = document.createElement('button');
+        dot.className = `h-0.5 transition-all duration-400 ${i === 0 ? 'w-8 bg-white' : 'w-4 bg-white/40'}`;
+        dot.setAttribute('aria-label', `Slide ${i + 1}`);
+        dot.onclick = () => goToHeroSlide(i);
+        dotsEl.appendChild(dot);
+      });
+
+      updateHeroContent();
+      heroTimer = setInterval(() => heroSlide(1), 5000);
+    }
+
+    function goToHeroSlide(index) {
+      heroIndex = index;
+      document.getElementById('hero-slides').style.transform = `translateX(-${index * 100}%)`;
+      updateHeroContent();
+      updateHeroDots();
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => heroSlide(1), 5000);
+    }
+
+    function heroSlide(dir) {
+      goToHeroSlide((heroIndex + dir + heroData.length) % heroData.length);
+    }
+
+    function updateHeroContent() {
+      const slide = heroData[heroIndex];
+      document.getElementById('hero-label').textContent = slide.label;
+      document.getElementById('hero-title').innerHTML = slide.title;
+    }
+
+    function updateHeroDots() {
+      document.getElementById('hero-dots').querySelectorAll('button').forEach((dot, i) => {
+        dot.className = `h-0.5 transition-all duration-400 ${i === heroIndex ? 'w-8 bg-white' : 'w-4 bg-white/40'}`;
+      });
+    }
+
+    // ─── PRODUCT DATA ───────────────────────────────────────────
+    const products = [
+      {
+        id: 1,
+        name: "Calza Deportiva High-Rise",
+        category: "Calzas",
+        price: 12500,
+        image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&h=750&q=80",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        isNew: true,
+        isBestSeller: false
+      },
+      {
+        id: 2,
+        name: "Conjunto Crop + Calza",
+        category: "Conjuntos",
+        price: 19900,
+        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=600&h=750&q=80",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        isNew: true,
+        isBestSeller: true
+      },
+      {
+        id: 3,
+        name: "Remera Oversize Dry-Fit",
+        category: "Remeras",
+        price: 8900,
+        image: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=600&h=750&q=80",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        isNew: true,
+        isBestSeller: false
+      },
+      {
+        id: 4,
+        name: "Campera Rompeviento",
+        category: "Camperas",
+        price: 16500,
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&h=750&q=80",
+        sizes: ["S", "M", "L", "XL"],
+        isNew: true,
+        isBestSeller: false
+      },
+      {
+        id: 5,
+        name: "Calza Ciclista Seamless",
+        category: "Calzas",
+        price: 11200,
+        image: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=600&h=750&q=80",
+        sizes: ["XS", "S", "M", "L"],
+        isNew: false,
+        isBestSeller: true
+      },
+      {
+        id: 6,
+        name: "Top Deportivo Cruzado",
+        category: "Tops",
+        price: 9500,
+        image: "https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=600&h=750&q=80",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        isNew: false,
+        isBestSeller: true
+      },
+      {
+        id: 7,
+        name: "Jogging Relaxed Fit",
+        category: "Pantalones",
+        price: 13800,
+        image: "https://images.unsplash.com/photo-1541534741688-6078c8bfb703?auto=format&fit=crop&w=600&h=750&q=80",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        isNew: false,
+        isBestSeller: true
+      },
+      {
+        id: 8,
+        name: "Short Deportivo Mid",
+        category: "Shorts",
+        price: 8200,
+        image: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=600&h=750&q=80",
+        sizes: ["XS", "S", "M", "L"],
+        isNew: false,
+        isBestSeller: true
+      }
+    ];
+
+    // ─── CART STATE ─────────────────────────────────────────────
+    let cart = [];
+    let pendingProduct = null;
+    let selectedSize = null;
+
+    // ─── RENDER PRODUCT CARD ────────────────────────────────────
+    function createProductCard(p) {
+      const price = p.price.toLocaleString('es-AR');
+      const badge = p.isNew
+        ? `<span class="absolute top-3 left-3 bg-rust text-white text-[9px] font-black px-2 py-1 tracking-wider uppercase">NUEVO</span>`
+        : p.isBestSeller
+          ? `<span class="absolute top-3 left-3 bg-charcoal text-white text-[9px] font-black px-2 py-1 tracking-wider uppercase">+ VENDIDO</span>`
+          : '';
+
+      return `
+    <div class="product-card group" data-id="${p.id}">
+      <div class="relative overflow-hidden bg-oat" style="aspect-ratio:4/5">
+        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy">
+        ${badge}
+        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors flex items-end justify-center pb-4">
+          <button
+            class="add-btn bg-white text-charcoal text-[10px] font-black px-6 py-3 hover:bg-rust hover:text-white transition-colors tracking-widest uppercase"
+            onclick="openSizeModal(${p.id})"
+          >+ AGREGAR</button>
+        </div>
+      </div>
+      <div class="pt-3 pb-1">
+        <p class="text-[10px] text-gray-400 uppercase tracking-widest mb-1">${p.category}</p>
+        <p class="font-bold text-sm leading-tight mb-1">${p.name}</p>
+        <p class="font-black text-rust">$${price}</p>
+      </div>
+    </div>
+  `;
+    }
+
+    function renderProducts() {
+      document.getElementById('new-arrivals-grid').innerHTML =
+        products.filter(p => p.isNew).map(createProductCard).join('');
+    }
+
+    // ─── SIZE MODAL ─────────────────────────────────────────────
+    function openSizeModal(id) {
+      pendingProduct = products.find(p => p.id === id);
+      selectedSize = null;
+
+      document.getElementById('modal-product-img').src = pendingProduct.image;
+      document.getElementById('modal-product-category').textContent = pendingProduct.category;
+      document.getElementById('modal-product-name').textContent = pendingProduct.name;
+      document.getElementById('modal-product-price').textContent = `$${pendingProduct.price.toLocaleString('es-AR')}`;
+
+      document.getElementById('modal-sizes').innerHTML = pendingProduct.sizes.map(s => `
+    <button
+      class="size-btn border border-gray-300 px-4 py-2.5 text-xs font-bold hover:border-charcoal transition-colors tracking-widest uppercase"
+      onclick="selectSize('${s}', this)"
+    >${s}</button>
+  `).join('');
+
+      const btn = document.getElementById('modal-confirm-btn');
+      btn.disabled = true;
+
+      document.getElementById('size-modal').classList.remove('hidden');
+      document.getElementById('size-modal').classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function selectSize(size, btn) {
+      selectedSize = size;
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('modal-confirm-btn').disabled = false;
+    }
+
+    function confirmAddToCart() {
+      if (!pendingProduct || !selectedSize) return;
+      const existing = cart.find(i => i.id === pendingProduct.id && i.size === selectedSize);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ ...pendingProduct, size: selectedSize, qty: 1 });
+      }
+      closeSizeModal();
+      updateCart();
+      openCart();
+    }
+
+    function closeSizeModal() {
+      document.getElementById('size-modal').classList.add('hidden');
+      document.getElementById('size-modal').classList.remove('flex');
+      pendingProduct = null;
+      selectedSize = null;
+      document.body.style.overflow = '';
+    }
+
+    // ─── CART RENDERING ─────────────────────────────────────────
+    function updateCart() {
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+
+      // Badge
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = totalItems;
+      totalItems > 0 ? badge.classList.remove('hidden') : badge.classList.add('hidden');
+
+      // Count label
+      document.getElementById('cart-count-label').textContent =
+        totalItems > 0 ? `${totalItems} ${totalItems === 1 ? 'producto' : 'productos'}` : '';
+
+      const itemsEl = document.getElementById('cart-items');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `
+      <div class="flex flex-col items-center justify-center h-full text-center py-16 gap-4">
+        <svg class="w-14 h-14 text-gray-150" fill="none" stroke="#E5E5E5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+        <div>
+          <p class="font-black mb-1">Tu carrito está vacío</p>
+          <p class="text-sm text-gray-400">Elegí tus prendas y sumálas acá</p>
+        </div>
+        <button onclick="closeCart()" class="text-xs font-bold uppercase tracking-widest text-rust hover:underline">
+          Ver productos →
+        </button>
+      </div>
+    `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map(item => `
+    <div class="flex gap-4 py-4 border-b border-gray-100 last:border-0">
+      <img src="${item.image}" alt="${item.name}" class="w-[72px] h-[90px] object-cover bg-oat shrink-0">
+      <div class="flex-1 min-w-0">
+        <p class="text-[10px] text-gray-400 uppercase tracking-widest">${item.category}</p>
+        <p class="font-bold text-sm leading-tight mb-1">${item.name}</p>
+        <span class="text-[10px] font-bold bg-oat px-2 py-0.5 inline-block mb-3">Talle ${item.size}</span>
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 border border-gray-200 inline-flex">
+            <button onclick="changeQty(${item.id},'${item.size}',-1)"
+                    class="w-7 h-7 flex items-center justify-center text-sm font-bold hover:bg-rust hover:text-white transition-colors">−</button>
+            <span class="text-sm font-black w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id},'${item.size}',1)"
+                    class="w-7 h-7 flex items-center justify-center text-sm font-bold hover:bg-rust hover:text-white transition-colors">+</button>
+          </div>
+          <div class="text-right">
+            <p class="font-black text-rust">$${(item.price * item.qty).toLocaleString('es-AR')}</p>
+            <button onclick="removeFromCart(${item.id},'${item.size}')"
+                    class="text-[10px] text-gray-400 hover:text-rust transition-colors">quitar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+      document.getElementById('cart-total').textContent = `$${total.toLocaleString('es-AR')}`;
+      footer.classList.remove('hidden');
+    }
+
+    function changeQty(id, size, delta) {
+      const item = cart.find(i => i.id === id && i.size === size);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) removeFromCart(id, size);
+      else updateCart();
+    }
+
+    function removeFromCart(id, size) {
+      cart = cart.filter(i => !(i.id === id && i.size === size));
+      updateCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCart();
+      closeCart();
+    }
+
+    // ─── CART SIDEBAR ────────────────────────────────────────────
+    function toggleCart() {
+      document.getElementById('cart-sidebar').classList.contains('open') ? closeCart() : openCart();
+    }
+
+    function openCart() {
+      document.getElementById('cart-sidebar').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cart-sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleOverlayClick() {
+      closeCart();
+      closeSizeModal();
+    }
+
+    // ─── WHATSAPP ────────────────────────────────────────────────
+    function sendToWhatsApp() {
+      if (cart.length === 0) return;
+      const phone = "5491135242557";
+
+      let msg = "¡Hola! 👋 Me gustaría hacer el siguiente pedido:\n\n";
+      cart.forEach((item, i) => {
+        msg += `${i + 1}. *${item.name}*\n`;
+        msg += `   Talle: ${item.size} | Cantidad: ${item.qty}\n`;
+        msg += `   Precio: $${(item.price * item.qty).toLocaleString('es-AR')}\n\n`;
+      });
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      msg += `━━━━━━━━━━━━━━━━\n`;
+      msg += `*Total estimado: $${total.toLocaleString('es-AR')}*\n\n`;
+      msg += `¿Me podés confirmar disponibilidad y coordinar el envío? ¡Muchas gracias! 🙏`;
+
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // ─── NAVBAR SCROLL ────────────────────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('nav-scrolled', window.scrollY > 40);
+    });
+
+    // ─── MOBILE MENU ─────────────────────────────────────────────
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // ─── INIT ─────────────────────────────────────────────────────
+    initHeroCarousel();
+    renderProducts();
+    updateCart();
+  </script>
+</body>
+
+</html>

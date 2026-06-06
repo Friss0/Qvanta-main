@@ -1,0 +1,16 @@
+{
+  "name": "agencia-web-qa",
+  "version": "1.0.0",
+  "description": "Playwright QA para proyectos estáticos de la agencia",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:patricia": "playwright test tests/patricia/",
+    "test:hatch": "playwright test tests/hatch/",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

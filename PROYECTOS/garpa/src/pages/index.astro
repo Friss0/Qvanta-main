@@ -1,0 +1,1156 @@
+---
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GARPA — Contenido que garpa | Agencia de contenido Canning</title>
+<meta name="description" content="Creamos contenido audiovisual estratégico para marcas en Canning y Zona Sur. Reels, TikToks, storytelling y estrategia de redes que generan resultados reales."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream: #F4F1EA;
+  --black: #272021;
+  --lime: #BBD12E;
+  --yellow: #F5C800;
+  --lila: #A2A8EC;
+  --orange: #E16023;
+  --pink: #F072B0;
+  --celeste: #7ED1FF;
+  --asphalt: #1E1E1E;
+  --asphalt2: #2A2A2A;
+  --border: 3px solid var(--black);
+  --radius: 18px;
+  --radius-pill: 100px;
+  --font-title: 'Bebas Neue', 'Arial Black', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --shadow: 5px 5px 0px var(--black);
+  --shadow-sm: 3px 3px 0px var(--black);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9000; opacity: 1;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  padding: 16px 0; background: var(--cream);
+  border-bottom: var(--border);
+  transition: all 0.2s;
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  display: inline-flex; flex-direction: column; align-items: flex-start;
+  background: var(--lime); border: var(--border); border-radius: 12px;
+  padding: 6px 14px; box-shadow: var(--shadow-sm); text-decoration: none;
+  line-height: 1;
+}
+.logo-name { font-family: var(--font-title); font-size: 26px; color: var(--black); letter-spacing: 0.02em; line-height: 1; }
+.logo-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); opacity: 0.7; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a { font-size: 13px; font-weight: 600; color: var(--black); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.15s; }
+.nav-links a:hover { color: var(--orange); }
+.nav-cta {
+  background: var(--black); color: var(--lime) !important;
+  border: var(--border); border-radius: var(--radius-pill);
+  padding: 10px 22px; font-size: 13px !important; font-weight: 700 !important;
+  box-shadow: var(--shadow-sm); transition: transform 0.15s, box-shadow 0.15s !important;
+}
+.nav-cta:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--black) !important; color: var(--lime) !important; }
+
+/* UTILS */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+section { padding: 100px 0; }
+
+.pill-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--lila); border: var(--border); border-radius: var(--radius-pill);
+  padding: 6px 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+}
+.pill-label--lime { background: var(--lime); }
+.pill-label--yellow { background: var(--yellow); }
+.pill-label--orange { background: var(--orange); color: white; }
+.pill-location-mobile { display: none; }
+
+.browser {
+  background: white; border: var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.browser-bar {
+  background: var(--lila); border-bottom: var(--border);
+  padding: 10px 16px; display: flex; align-items: center; justify-content: space-between;
+}
+.browser-dots { display: flex; gap: 8px; }
+.browser-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--black); border: 2px solid var(--black); }
+.browser-icons { display: flex; gap: 8px; font-size: 16px; font-weight: 900; }
+.browser-body { padding: 28px; }
+
+.sticker-note {
+  background: var(--cream); border: var(--border); border-radius: 12px;
+  padding: 20px 24px; box-shadow: var(--shadow); transform: rotate(-1.5deg);
+  display: inline-block;
+}
+.sticker-note--grid {
+  background-image: linear-gradient(rgba(39,32,33,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(39,32,33,0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-body); font-weight: 700; font-size: 15px;
+  text-decoration: none; border: var(--border); border-radius: var(--radius-pill);
+  padding: 14px 32px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow); letter-spacing: 0.02em;
+}
+.btn:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--black); }
+.btn-lime { background: var(--lime); color: var(--black); }
+.btn-black { background: var(--black); color: var(--lime); }
+.btn-white { background: white; color: var(--black); }
+.btn-lila { background: var(--lila); color: var(--black); }
+.btn-yellow { background: var(--yellow); color: var(--black); font-family: var(--font-title); font-size: 18px; letter-spacing: 0.05em; }
+
+/* Headlines */
+.headline-xl {
+  font-family: var(--font-title); font-size: clamp(60px, 9vw, 110px);
+  line-height: 0.95; letter-spacing: 0.02em; text-transform: uppercase; color: var(--black);
+}
+.headline-lg {
+  font-family: var(--font-title); font-size: clamp(44px, 6vw, 72px);
+  line-height: 0.95; letter-spacing: 0.02em; text-transform: uppercase;
+}
+.headline-md {
+  font-family: var(--font-title); font-size: clamp(32px, 4vw, 48px);
+  line-height: 1; letter-spacing: 0.02em; text-transform: uppercase;
+}
+.headline-on-lime { background: var(--lime); display: inline; padding: 4px 8px; }
+
+/* HERO */
+#hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding-top: 90px; position: relative; overflow: hidden;
+}
+.hero-layout {
+  display: grid; grid-template-columns: 1fr 440px; gap: 60px; align-items: center;
+}
+.hero-eyebrow { margin-bottom: 24px; }
+.hero-headline { margin-bottom: 24px; }
+.hero-headline .on-lime {
+  display: inline-block; background: var(--lime); padding: 0 8px;
+  border: var(--border); border-radius: 8px; line-height: 1.1;
+}
+.hero-sub {
+  font-size: 18px; color: var(--black); opacity: 0.7; max-width: 480px;
+  line-height: 1.6; margin-bottom: 36px; font-weight: 400;
+}
+.hero-ctas { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+.hero-proof {
+  display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+  padding-top: 32px; border-top: 2px solid rgba(39,32,33,0.15);
+}
+.proof-item { display: flex; flex-direction: column; gap: 2px; }
+.proof-num { font-family: var(--font-title); font-size: 32px; color: var(--black); line-height: 1; }
+.proof-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--black); opacity: 0.5; }
+
+/* hero visual */
+.hero-visual { position: relative; }
+.reel-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.reel-card {
+  border: var(--border); border-radius: 20px; overflow: hidden;
+  aspect-ratio: 9/16; position: relative;
+  box-shadow: var(--shadow); transition: transform 0.3s;
+}
+.reel-card:hover { transform: translateY(-6px) rotate(-1deg); }
+.reel-card--tall { grid-row: span 2; }
+.reel-card-inner {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 16px;
+  background: linear-gradient(to top, rgba(39,32,33,0.85) 35%, transparent);
+}
+.reel-emoji {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 64px; opacity: 0.2;
+}
+.reel-play {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.9); border: 2px solid var(--black);
+  display: flex; align-items: center; justify-content: center;
+}
+.reel-play::after {
+  content:''; border-left: 13px solid var(--black);
+  border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 3px;
+}
+.reel-name { font-size: 11px; font-weight: 700; color: white; letter-spacing: 0.06em; text-transform: uppercase; position: relative; z-index: 2; }
+.reel-type { font-size: 9px; color: rgba(255,255,255,0.7); margin-top: 2px; position: relative; z-index: 2; }
+.floating-pill {
+  position: absolute; top: -16px; right: -20px; z-index: 10;
+  background: var(--yellow); border: var(--border); border-radius: var(--radius-pill);
+  padding: 8px 18px; font-family: var(--font-title); font-size: 16px;
+  box-shadow: var(--shadow-sm); transform: rotate(4deg); white-space: nowrap;
+}
+
+/* MARQUEE */
+.marquee-section {
+  background: var(--black); border-top: var(--border); border-bottom: var(--border);
+  padding: 18px 0; overflow: hidden;
+}
+.marquee-track {
+  display: flex; gap: 40px; animation: marquee 18s linear infinite; white-space: nowrap;
+}
+.marquee-item {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-title); font-size: 20px; letter-spacing: 0.06em; color: var(--cream); flex-shrink: 0;
+}
+.marquee-sep { color: var(--lime); font-size: 24px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* SECTION HEADERS */
+.section-header { margin-bottom: 64px; }
+.section-header .pill-label { margin-bottom: 20px; }
+
+/* DOLOR */
+#dolor { background: var(--asphalt); }
+.dolor-header-title { color: white; }
+.dolor-header-title .lime { color: var(--lime); }
+.dolor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.dolor-card {
+  background: var(--asphalt2); border: 2px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); padding: 32px 28px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.dolor-card:hover { border-color: var(--lime); transform: translateY(-4px); }
+.dolor-icon { font-size: 32px; margin-bottom: 16px; }
+.dolor-title { font-family: var(--font-title); font-size: 22px; color: white; margin-bottom: 10px; letter-spacing: 0.03em; }
+.dolor-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+.dolor-cta-row { margin-top: 56px; text-align: center; }
+.dolor-cta-text { font-family: var(--font-title); font-size: clamp(28px, 4vw, 48px); color: white; margin-bottom: 28px; }
+.dolor-cta-text span { color: var(--lime); }
+
+/* SERVICIOS */
+#servicios { background: var(--cream); }
+.servicios-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 72px; }
+.servicios-big-label {
+  font-family: var(--font-title); font-size: clamp(80px, 12vw, 140px); line-height: 0.85;
+  letter-spacing: 0.02em; text-transform: uppercase; color: var(--black);
+}
+.servicios-big-label .stroke {
+  -webkit-text-stroke: 3px var(--black); color: transparent;
+}
+.servicios-browser-body { padding: 20px; display: flex; gap: 12px; }
+.servicios-browser-sidebar {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  background: var(--lila); border: var(--border); border-radius: 12px;
+  padding: 16px 10px; font-family: var(--font-title); font-size: 16px; letter-spacing: 0.06em;
+  display: flex; align-items: center; justify-content: center; min-width: 44px;
+}
+.servicios-pills-list { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.servicio-pill {
+  background: var(--lime); border: var(--border); border-radius: var(--radius-pill);
+  padding: 14px 24px; text-align: center;
+  font-family: var(--font-title); font-size: 20px; letter-spacing: 0.05em;
+  box-shadow: var(--shadow-sm); cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.servicio-pill:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--black); }
+.servicio-pill:nth-child(2) { background: var(--lila); }
+.servicio-pill:nth-child(3) { background: var(--yellow); }
+.servicio-pill:nth-child(4) { background: var(--celeste); }
+
+.servicios-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.service-detail-card {
+  background: white; border: var(--border); border-radius: var(--radius);
+  padding: 0; overflow: hidden; box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.service-detail-card:hover { transform: translate(-3px,-3px); box-shadow: 8px 8px 0 var(--black); }
+.service-card-header {
+  padding: 20px 24px 16px; border-bottom: var(--border);
+}
+.service-card-header--lime { background: var(--lime); }
+.service-card-header--lila { background: var(--lila); }
+.service-card-header--yellow { background: var(--yellow); }
+.service-card-header--orange { background: var(--orange); }
+.service-card-header--celeste { background: var(--celeste); }
+.service-card-header--pink { background: var(--pink); }
+.service-card-title { font-family: var(--font-title); font-size: 22px; letter-spacing: 0.04em; line-height: 1.1; }
+.service-card-body { padding: 20px 24px; }
+.service-card-desc { font-size: 14px; color: rgba(39,32,33,0.7); line-height: 1.65; }
+.service-card-tag {
+  display: inline-block; margin-top: 14px;
+  background: var(--cream); border: var(--border); border-radius: 6px;
+  padding: 3px 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* PROCESO */
+#proceso { background: var(--yellow); border-top: var(--border); border-bottom: var(--border); }
+.proceso-header { margin-bottom: 56px; }
+.proceso-list { display: flex; flex-direction: column; }
+.proceso-item {
+  display: grid; grid-template-columns: 100px 1fr;
+  align-items: start; gap: 24px;
+  padding: 32px 0; border-bottom: 2px solid rgba(39,32,33,0.25);
+  transition: background 0.2s;
+}
+.proceso-item:last-child { border-bottom: none; }
+.proceso-num {
+  font-family: var(--font-title); font-size: 64px; line-height: 1;
+  color: rgba(39,32,33,0.2); letter-spacing: 0.02em;
+  transition: color 0.3s;
+}
+.proceso-item:hover .proceso-num { color: var(--black); }
+.proceso-title { font-family: var(--font-title); font-size: 30px; letter-spacing: 0.03em; margin-bottom: 8px; }
+.proceso-desc { font-size: 15px; color: rgba(39,32,33,0.7); max-width: 560px; line-height: 1.6; }
+.proceso-badge {
+  display: inline-block; margin-top: 12px;
+  background: var(--black); color: var(--lime);
+  border-radius: var(--radius-pill); padding: 4px 14px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* EXPERIENCIAS */
+#experiencias { background: var(--asphalt); border-top: var(--border); }
+.exp-header .headline-lg { color: white; }
+.exp-header .pill-label { background: var(--yellow); }
+.exp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.exp-card {
+  border: var(--border); border-radius: 20px; overflow: hidden;
+  aspect-ratio: 9/14; position: relative; background: #333;
+  box-shadow: var(--shadow); transition: transform 0.3s;
+}
+.exp-card:hover { transform: translateY(-8px) rotate(1deg); }
+.exp-card:nth-child(even) { margin-top: 24px; }
+.exp-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 30%, transparent);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+}
+.exp-card-emoji { position: absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:64px; opacity:0.15; }
+.exp-card-label { font-size: 10px; font-weight: 700; color: var(--lime); letter-spacing: 0.1em; text-transform: uppercase; }
+.exp-card-name { font-family: var(--font-title); font-size: 20px; color: white; letter-spacing: 0.03em; margin-top: 4px; }
+.exp-sticker {
+  background: var(--yellow); border: var(--border); border-radius: var(--radius-pill);
+  padding: 14px 32px; font-family: var(--font-title); font-size: 28px; letter-spacing: 0.04em;
+  box-shadow: var(--shadow); display: inline-block; transform: rotate(-2deg);
+  margin-bottom: 40px;
+}
+
+/* CLIENTES */
+#clientes { background: var(--asphalt); padding-bottom: 100px; }
+.clientes-sticker-wrap { display: flex; justify-content: center; margin-bottom: 48px; }
+.clientes-notebook {
+  background: var(--cream); border: var(--border); border-radius: 0 0 16px 16px;
+  padding: 40px 56px 48px; max-width: 700px; width: 100%;
+  box-shadow: var(--shadow); position: relative; transform: rotate(-1deg);
+}
+.notebook-holes {
+  display: flex; justify-content: space-around;
+  background: var(--asphalt2); border: var(--border); border-radius: 0 0 8px 8px;
+  padding: 8px 24px; position: absolute; top: -2px; left: 0; right: 0;
+}
+.notebook-hole {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--asphalt); border: 2px solid rgba(255,255,255,0.15);
+}
+.clientes-title { font-family: var(--font-title); font-size: 28px; letter-spacing: 0.04em; margin-bottom: 32px; }
+.clientes-logos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cliente-logo-item {
+  display: flex; align-items: center; justify-content: center;
+  background: white; border: var(--border); border-radius: 12px;
+  padding: 20px; min-height: 80px;
+  font-family: var(--font-title); font-size: 22px; letter-spacing: 0.05em;
+  box-shadow: var(--shadow-sm); transition: transform 0.2s;
+  text-align: center;
+}
+.cliente-logo-item:hover { transform: translate(-2px,-2px); }
+.cliente-logo-item.pbl { background: #2563EB; color: white; font-size: 26px; }
+.cliente-logo-item.nin { font-family: Georgia, serif; font-size: 18px; font-style: italic; font-weight: 400; letter-spacing: 0.05em; }
+.cliente-logo-item.arc { font-family: var(--font-body); font-weight: 700; font-size: 16px; letter-spacing: 0.08em; }
+.cliente-logo-item.mag { font-family: 'Arial Black', sans-serif; font-size: 20px; border: 3px solid var(--black); }
+.cliente-logo-item.pc { background: var(--black); color: white; font-size: 20px; }
+.cliente-logo-item.mda { font-family: Georgia, serif; font-size: 14px; font-style: italic; letter-spacing: 0.05em; }
+
+/* NOSOTROS */
+#nosotros { background: var(--cream); }
+.nosotros-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.nosotros-intro { font-size: 18px; line-height: 1.75; color: rgba(39,32,33,0.75); margin-bottom: 40px; }
+.nosotros-intro strong { color: var(--black); font-weight: 600; }
+.team-cards { display: flex; flex-direction: column; gap: 16px; }
+.team-card {
+  background: white; border: var(--border); border-radius: var(--radius);
+  padding: 24px 28px; display: flex; align-items: flex-start; gap: 16px;
+  box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s;
+}
+.team-card:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--black); }
+.team-avatar {
+  width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+  background: var(--lime); border: var(--border);
+  font-family: var(--font-title); font-size: 22px; display: flex; align-items: center; justify-content: center;
+}
+.team-name { font-family: var(--font-title); font-size: 22px; letter-spacing: 0.03em; margin-bottom: 2px; }
+.team-role { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+.team-bio { font-size: 13px; color: rgba(39,32,33,0.6); line-height: 1.6; }
+.nosotros-speech {
+  background: var(--lila); border: var(--border); border-radius: var(--radius);
+  padding: 36px; box-shadow: var(--shadow); margin-bottom: 24px; position: relative;
+}
+.nosotros-speech::after {
+  content: ''; position: absolute; bottom: -24px; left: 40px;
+  width: 0; height: 0;
+  border-left: 16px solid transparent; border-right: 16px solid transparent;
+  border-top: 24px solid var(--black);
+}
+.nosotros-speech::before {
+  content: ''; position: absolute; bottom: -20px; left: 42px;
+  width: 0; height: 0;
+  border-left: 14px solid transparent; border-right: 14px solid transparent;
+  border-top: 22px solid var(--lila); z-index: 1;
+}
+.nosotros-quote { font-size: 18px; line-height: 1.65; font-weight: 500; }
+.nosotros-quote strong { font-weight: 700; }
+.nosotros-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; }
+.nosotros-stat {
+  background: white; border: var(--border); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow-sm); text-align: center;
+}
+.nosotros-stat-num { font-family: var(--font-title); font-size: 40px; color: var(--black); line-height: 1; }
+.nosotros-stat-label { font-size: 11px; color: rgba(39,32,33,0.55); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 6px; line-height: 1.4; }
+
+/* VS */
+#diferencial { background: var(--cream); border-top: var(--border); }
+.vs-wrap { display: grid; grid-template-columns: 1fr 1fr; border: var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.vs-col { padding: 48px 40px; }
+.vs-col--left { background: white; border-right: var(--border); }
+.vs-col--right { background: var(--lime); }
+.vs-col-header { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 2px solid rgba(39,32,33,0.15); }
+.vs-label { font-family: var(--font-title); font-size: 22px; letter-spacing: 0.04em; }
+.vs-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 4px; border: var(--border);
+}
+.vs-badge--left { background: var(--cream); }
+.vs-badge--right { background: var(--black); color: var(--lime); }
+.vs-list { display: flex; flex-direction: column; gap: 14px; }
+.vs-item { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; font-weight: 500; line-height: 1.4; }
+.vs-item-icon { font-size: 18px; flex-shrink: 0; }
+.vs-item-text--left { opacity: 0.5; text-decoration: line-through; text-decoration-color: rgba(39,32,33,0.3); }
+
+/* FAQ */
+#faq { background: var(--cream); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.faq-card {
+  background: white; border: var(--border); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.faq-card:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--black); }
+.faq-q {
+  padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  font-weight: 700; font-size: 15px; line-height: 1.35;
+  border-bottom: 0px solid var(--black); transition: border-bottom 0.2s;
+}
+.faq-card.open .faq-q { border-bottom: var(--border); }
+.faq-toggle {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--cream);
+  border: var(--border); display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 900; flex-shrink: 0; transition: transform 0.3s, background 0.2s;
+}
+.faq-card.open .faq-toggle { transform: rotate(45deg); background: var(--lime); }
+.faq-a {
+  padding: 0 28px; max-height: 0; overflow: hidden;
+  font-size: 14px; color: rgba(39,32,33,0.65); line-height: 1.7;
+  transition: max-height 0.3s ease, padding 0.3s;
+}
+.faq-card.open .faq-a { max-height: 200px; padding: 20px 28px; }
+
+/* CTA FINAL */
+#cta-final {
+  background: var(--black); border-top: var(--border);
+  padding: 120px 0; text-align: center; position: relative; overflow: hidden;
+}
+.cta-bg-text {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  font-family: var(--font-title); font-size: 200px; color: rgba(255,255,255,0.03);
+  white-space: nowrap; pointer-events: none; letter-spacing: 0.05em; z-index: 0;
+}
+.cta-inner { position: relative; z-index: 2; }
+.cta-headline { color: white; margin-bottom: 12px; }
+.cta-headline .lime-block {
+  background: var(--lime); color: var(--black);
+  padding: 4px 12px; border-radius: 8px; display: inline;
+}
+.cta-sub { font-size: 18px; color: rgba(255,255,255,0.55); margin-bottom: 44px; max-width: 480px; margin-left:auto; margin-right:auto; }
+.cta-buttons { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.btn-wa { font-size: 17px; padding: 18px 40px; gap: 12px; }
+.cta-note { font-size: 13px; color: rgba(255,255,255,0.35); margin-bottom: 56px; }
+.cta-clients-bar {
+  display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap;
+  padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+}
+.cta-client-pill { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.5); }
+.cta-client-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+
+/* FOOTER */
+footer {
+  background: var(--black); border-top: var(--border); padding: 40px 0;
+}
+.footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.footer-copy { font-family: var(--font-body); font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.4); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.15s; }
+.footer-links a:hover { color: var(--lime); }
+
+/* STICKY WA */
+.sticky-wa {
+  position: fixed; bottom: 24px; right: 24px; z-index: 600;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: var(--lime); border: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; text-decoration: none;
+  box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
+  animation: popIn 0.5s 2s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+.sticky-wa:hover { transform: translate(-3px,-3px) scale(1.05); box-shadow: 6px 6px 0 var(--black); }
+@keyframes popIn { from{opacity:0;transform:scale(0.5);} to{opacity:1;transform:scale(1);} }
+
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: all 0.65s cubic-bezier(0.4,0,0.2,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+
+/* RESPONSIVE */
+@media(max-width:1024px) {
+  .hero-layout { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .nosotros-grid { grid-template-columns: 1fr; gap: 48px; }
+  .servicios-intro-grid { grid-template-columns: 1fr; gap: 40px; }
+  .servicios-cards-grid { grid-template-columns: 1fr 1fr; }
+  .exp-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width:768px) {
+  section { padding: 72px 0; }
+  .container { padding: 0 20px; }
+
+  /* NAV: centrar logo */
+  .nav-inner { justify-content: center; }
+  .nav-links { display: none; }
+
+  /* HERO: pantalla completa con contenido distribuido */
+  #hero { min-height: 100svh; padding-top: 80px; padding-bottom: 40px; display: flex; flex-direction: column; }
+  #hero .container { flex: 1; display: flex; flex-direction: column; }
+  .hero-layout { flex: 1; display: flex; flex-direction: column; }
+  .hero-layout > div:first-child { flex: 1; display: flex; flex-direction: column; }
+  .hero-mid-group { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding-bottom: 20px; }
+  .hero-bottom-group { margin-bottom: 48px; }
+  .hero-eyebrow { margin-bottom: 0; }
+  .hero-headline { margin-bottom: 0; }
+  .hero-sub { font-size: 16px; margin-bottom: 0; }
+  .hero-ctas { flex-wrap: nowrap; gap: 10px; }
+  .hero-ctas .btn { flex: 1; justify-content: center; font-size: 14px; padding: 13px 12px; white-space: nowrap; }
+  .hero-proof { padding-top: 20px; gap: 16px; }
+
+  /* PILL: mostrar versión corta en mobile */
+  .pill-location-full { display: none; }
+  .pill-location-mobile { display: inline; }
+
+  /* CLIENTES: evitar overflow del notebook */
+  .clientes-sticker-wrap { padding: 0 4px; overflow: hidden; }
+  .clientes-notebook { transform: none; padding: 40px 20px 40px; }
+  .clientes-logos-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cliente-logo-item { padding: 14px 8px; font-size: 16px; min-height: 64px; }
+  .cliente-logo-item.pbl { font-size: 18px; }
+  .cliente-logo-item.arc { font-size: 13px; }
+
+  .servicios-cards-grid { grid-template-columns: 1fr; }
+  .vs-wrap { grid-template-columns: 1fr; }
+  .vs-col--left { border-right: none; border-bottom: var(--border); }
+  .faq-grid { grid-template-columns: 1fr; }
+  .nosotros-stats { grid-template-columns: 1fr 1fr; }
+  .exp-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-name">GARPA</span>
+      <span class="logo-sub">Contenido que GARPA.</span>
+    </a>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#experiencias">Trabajos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://wa.me/5491133574866" class="nav-cta">Hablemos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- STICKY WA -->
+<a href="https://wa.me/5491133574866?text=Hola!%20Vi%20la%20web%20de%20Garpa%20y%20quiero%20saber%20más." class="sticky-wa" title="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#272021"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-layout">
+      <div>
+        <div class="hero-mid-group">
+          <div class="hero-eyebrow reveal">
+            <span class="pill-label"><span class="pill-location-full">📍 Canning · Zona Sur · Buenos Aires</span><span class="pill-location-mobile">📍 Canning</span></span>
+          </div>
+          <div class="headline-xl hero-headline reveal reveal-d1">
+            CREAMOS<br/>
+            CONTENIDO<br/>
+            QUE <span class="on-lime">GARPA.</span>
+          </div>
+          <p class="hero-sub reveal reveal-d2">
+            Producción audiovisual estratégica para marcas que quieren dejar de improvisar sus redes y comunicar de verdad.
+          </p>
+        </div>
+        <div class="hero-bottom-group">
+          <div class="hero-ctas reveal reveal-d3">
+            <a href="https://wa.me/5491133574866?text=Hola!%20Quiero%20saber%20más%20sobre%20Garpa." class="btn btn-black btn-wa">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#BBD12E"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Hablemos
+            </a>
+            <a href="#experiencias" class="btn btn-white">Ver nuestro trabajo →</a>
+          </div>
+        </div>
+        <div class="hero-proof reveal">
+          <div class="proof-item"><span class="proof-num">6+</span><span class="proof-label">Marcas activas</span></div>
+          <div class="proof-item"><span class="proof-num">100%</span><span class="proof-label">Original</span></div>
+          <div class="proof-item"><span class="proof-num">Canning</span><span class="proof-label">y Zona Sur</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal reveal-d2">
+        <div class="floating-pill">Experiencias GARPA ✦</div>
+        <div class="reel-stack">
+          <div class="reel-card reel-card--tall" style="background:linear-gradient(160deg,#1a0e0a,#2d1206);">
+            <div class="reel-emoji">🥟</div>
+            <div class="reel-card-inner"><div class="reel-play"></div><div class="reel-name">Panzón</div><div class="reel-type">Gastronomía · Reel</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="reel-card" style="background:linear-gradient(160deg,#0d0a1a,#1a1030);">
+              <div class="reel-emoji">👗</div>
+              <div class="reel-card-inner"><div class="reel-play"></div><div class="reel-name">Nina Store</div><div class="reel-type">Moda · Reel</div></div>
+            </div>
+            <div class="reel-card" style="background:linear-gradient(160deg,#0a0d1a,#0e1628);">
+              <div class="reel-emoji">🏠</div>
+              <div class="reel-card-inner"><div class="reel-play"></div><div class="reel-name">Aracama</div><div class="reel-type">Real estate · Reel</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">REELS<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">ESTRATEGIA<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">DIRECCIÓN CREATIVA<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">TIKTOK<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">COBERTURA DE EVENTOS<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">STORYTELLING<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">META ADS<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">CONTENIDO QUE GARPA<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">REELS<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">ESTRATEGIA<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">DIRECCIÓN CREATIVA<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">TIKTOK<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">COBERTURA DE EVENTOS<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">STORYTELLING<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">META ADS<span class="marquee-sep">✦</span></span>
+    <span class="marquee-item">CONTENIDO QUE GARPA<span class="marquee-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- DOLOR -->
+<section id="dolor">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="pill-label" style="background:var(--lime);margin-bottom:24px">El problema</span>
+      <h2 class="headline-lg dolor-header-title">¿TE SUENA<br/>ALGUNA <span class="lime">DE ESTAS?</span></h2>
+      <p style="color:rgba(255,255,255,0.5);font-size:18px;margin-top:16px;max-width:480px">No estás solo. La mayoría de las marcas arrancan igual.</p>
+    </div>
+    <div class="dolor-grid reveal">
+      <div class="dolor-card">
+        <div class="dolor-icon">🤯</div>
+        <div class="dolor-title">"No sé qué subir"</div>
+        <div class="dolor-desc">Abrís Instagram y te quedás en blanco. No hay plan, no hay sistema, no hay dirección.</div>
+      </div>
+      <div class="dolor-card">
+        <div class="dolor-icon">👻</div>
+        <div class="dolor-title">"Vistas pero sin clientes"</div>
+        <div class="dolor-desc">Llega gente, pero no compra. El contenido no está pensado para convertir.</div>
+      </div>
+      <div class="dolor-card">
+        <div class="dolor-icon">😬</div>
+        <div class="dolor-title">"Mis redes no me representan"</div>
+        <div class="dolor-desc">Tu negocio es bueno, pero las redes no lo comunican. La primera impresión importa.</div>
+      </div>
+      <div class="dolor-card">
+        <div class="dolor-icon">🔁</div>
+        <div class="dolor-title">"Subo por subir"</div>
+        <div class="dolor-desc">Posteas para no quedarte sin actividad. Sin estrategia, sin intención, sin resultado.</div>
+      </div>
+      <div class="dolor-card">
+        <div class="dolor-icon">⏰</div>
+        <div class="dolor-title">"No tengo tiempo"</div>
+        <div class="dolor-desc">Manejás tu negocio, atendés clientes y encima tenés que pensar el contenido.</div>
+      </div>
+    </div>
+    <div class="dolor-cta-row reveal">
+      <p class="dolor-cta-text">Eso es exactamente <span>lo que resolvemos.</span></p>
+      <a href="https://wa.me/5491133574866" class="btn btn-lime btn-wa">Hablemos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="container">
+    <div class="servicios-intro-grid">
+      <div class="reveal">
+        <span class="pill-label" style="margin-bottom:24px">Lo que hacemos</span>
+        <div class="servicios-big-label">
+          QUÉ<br/>
+          <span class="stroke">HACE</span><br/>
+          MOS?
+        </div>
+      </div>
+      <div class="reveal reveal-d2">
+        <p style="font-size:17px;line-height:1.75;color:rgba(39,32,33,0.7);margin-bottom:28px">
+          En GARPA nos metemos de lleno en tu marca: entendemos tu propuesta, tu diferencial, analizamos tu competencia y seguimos las tendencias de tu nicho.
+          <br/><br/>
+          <strong>Creamos contenidos estratégicos que no solo llenan el feed, sino que conectan, convierten y posicionan.</strong>
+        </p>
+        <div class="browser">
+          <div class="browser-bar">
+            <div class="browser-dots"><div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div></div>
+            <div class="browser-icons">⊟ ⊡ ⊠</div>
+          </div>
+          <div class="servicios-browser-body">
+            <div class="servicios-browser-sidebar">*QUÉ HACEMOS?</div>
+            <div class="servicios-pills-list">
+              <div class="servicio-pill">CONTENIDO AUDIOVISUAL</div>
+              <div class="servicio-pill">ESTRATEGIA DIGITAL</div>
+              <div class="servicio-pill">DIRECCIÓN CREATIVA</div>
+              <div class="servicio-pill">PAUTA PUBLICITARIA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;padding-top:16px;border-top:var(--border)">
+      <p style="font-family:var(--font-title);font-size:18px;letter-spacing:0.08em;opacity:0.4;margin-bottom:24px;text-align:center">DONDE LA CREATIVIDAD, SE VUELVE ESTRATEGIA.</p>
+    </div>
+
+    <div class="servicios-cards-grid">
+      <div class="service-detail-card reveal reveal-d1">
+        <div class="service-card-header service-card-header--lime">
+          <div class="service-card-title">CONTENIDO AUDIOVISUAL</div>
+          <div style="font-size:12px;font-weight:600;opacity:0.6;margin-top:4px">= Lenguaje de la era digital.</div>
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-desc">Reels, TikToks y videos profesionales con estética, ritmo y formato nativo para cada plataforma. Calidad, creatividad y constancia garantizadas.</div>
+          <span class="service-card-tag">Core service</span>
+        </div>
+      </div>
+      <div class="service-detail-card reveal reveal-d2">
+        <div class="service-card-header service-card-header--lila">
+          <div class="service-card-title">ESTRATEGIA DIGITAL</div>
+          <div style="font-size:12px;font-weight:600;opacity:0.6;margin-top:4px">= Tu marca con dirección.</div>
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-desc">Análisis de competencia, buyer persona, calendario de contenido y narrativa de marca. No hacemos contenido por hacer.</div>
+          <span class="service-card-tag">Core service</span>
+        </div>
+      </div>
+      <div class="service-detail-card reveal reveal-d3">
+        <div class="service-card-header service-card-header--yellow">
+          <div class="service-card-title">DIRECCIÓN CREATIVA</div>
+          <div style="font-size:12px;font-weight:600;opacity:0.6;margin-top:4px">= Estética con intención.</div>
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-desc">Definición de estética, tono y narrativa visual. Paleta, tipografía y guía base para que todo se vea como parte de algo.</div>
+          <span class="service-card-tag">Core service</span>
+        </div>
+      </div>
+      <div class="service-detail-card reveal reveal-d1">
+        <div class="service-card-header service-card-header--celeste">
+          <div class="service-card-title">COBERTURA DE EVENTOS</div>
+          <div style="font-size:12px;font-weight:600;opacity:0.6;margin-top:4px">= Nada se pierde sin registrar.</div>
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-desc">Lanzamientos, aperturas, momentos clave. Captura profesional que convierte eventos en contenido de marca perdurable.</div>
+          <span class="service-card-tag">Adicional</span>
+        </div>
+      </div>
+      <div class="service-detail-card reveal reveal-d2">
+        <div class="service-card-header service-card-header--orange">
+          <div class="service-card-title" style="color:white">PAUTA PUBLICITARIA</div>
+          <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);margin-top:4px">= Más alcance, más clientes.</div>
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-desc">Meta Ads, TikTok Ads y Google Ads como complemento estratégico. Segmentación avanzada para llegar a quien realmente te necesita.</div>
+          <span class="service-card-tag">Complemento</span>
+        </div>
+      </div>
+      <div class="service-detail-card reveal reveal-d3">
+        <div class="service-card-header service-card-header--pink">
+          <div class="service-card-title" style="color:white">TIENDAS ONLINE</div>
+          <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);margin-top:4px">= Tu catálogo, siempre activo.</div>
+        </div>
+        <div class="service-card-body">
+          <div class="service-card-desc">Creación y optimización de tu tienda online. Tienda Nube, Mercado Libre y más. Tu negocio abierto 24/7.</div>
+          <span class="service-card-tag">Adicional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="container">
+    <div class="proceso-header reveal">
+      <span class="pill-label" style="background:var(--black);color:var(--yellow);margin-bottom:24px">Cómo trabajamos</span>
+      <h2 class="headline-lg">SIMPLE.<br/>SIN VUELTAS.</h2>
+      <p style="font-size:18px;color:rgba(39,32,33,0.65);margin-top:16px;max-width:480px">De la primera charla a tener contenido publicado.</p>
+    </div>
+    <div class="proceso-list">
+      <div class="proceso-item reveal">
+        <div class="proceso-num">01</div>
+        <div>
+          <div class="proceso-title">ANALIZAMOS TU MARCA</div>
+          <div class="proceso-desc">Reunión informativa: selección de pack, definición de objetivos y estilo de contenido. Investigamos tendencias en tu nicho.</div>
+          <span class="proceso-badge">Diagnóstico</span>
+        </div>
+      </div>
+      <div class="proceso-item reveal reveal-d1">
+        <div class="proceso-num">02</div>
+        <div>
+          <div class="proceso-title">PROPUESTA CREATIVA</div>
+          <div class="proceso-desc">Calendario de contenido, ideas y guiones. Reunión de preproducción. Nada de improvisar en el día de la grabación.</div>
+          <span class="proceso-badge">Estrategia</span>
+        </div>
+      </div>
+      <div class="proceso-item reveal reveal-d2">
+        <div class="proceso-num">03</div>
+        <div>
+          <div class="proceso-title">PRODUCIMOS</div>
+          <div class="proceso-desc">Vamos a grabar a tu local. Podés salir vos, tu equipo, o nosotros. Producción profesional sin perder naturalidad.</div>
+          <span class="proceso-badge">Producción</span>
+        </div>
+      </div>
+      <div class="proceso-item reveal reveal-d3">
+        <div class="proceso-num">04</div>
+        <div>
+          <div class="proceso-title">EDITAMOS Y OPTIMIZAMOS</div>
+          <div class="proceso-desc">Edición profesional con formato nativo para cada plataforma. Correcciones incluidas hasta que quede perfecto.</div>
+          <span class="proceso-badge">Postproducción</span>
+        </div>
+      </div>
+      <div class="proceso-item reveal">
+        <div class="proceso-num">05</div>
+        <div>
+          <div class="proceso-title">PUBLICÁS CONTENIDO QUE GARPA</div>
+          <div class="proceso-desc">Recibís las piezas listas. 100% tranquilidad garantizada: tenés contenido estratégico y creativo para publicar.</div>
+          <span class="proceso-badge">Entrega ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIAS -->
+<section id="experiencias">
+  <div class="container">
+    <div class="exp-header reveal" style="margin-bottom:48px">
+      <div class="exp-sticker">Experiencias GARPA ✦</div>
+      <h2 class="headline-lg" style="color:white">TRABAJO<br/>REAL.</h2>
+    </div>
+    <div class="exp-grid reveal">
+      <div class="exp-card" style="background:linear-gradient(160deg,#1a0e0a,#3d1a06)">
+        <div class="exp-card-emoji">🥟</div>
+        <div class="exp-card-overlay"><div class="exp-card-label">Gastronomía</div><div class="exp-card-name">PANZÓN</div></div>
+      </div>
+      <div class="exp-card" style="background:linear-gradient(160deg,#0d0a1a,#1a1030)">
+        <div class="exp-card-emoji">👗</div>
+        <div class="exp-card-overlay"><div class="exp-card-label">Moda</div><div class="exp-card-name">NINA STORE</div></div>
+      </div>
+      <div class="exp-card" style="background:linear-gradient(160deg,#0a0d1a,#0e1628)">
+        <div class="exp-card-emoji">🏠</div>
+        <div class="exp-card-overlay"><div class="exp-card-label">Real Estate</div><div class="exp-card-name">ARACAMA</div></div>
+      </div>
+      <div class="exp-card" style="background:linear-gradient(160deg,#1a1a0a,#2a2a10)">
+        <div class="exp-card-emoji">🥩</div>
+        <div class="exp-card-overlay"><div class="exp-card-label">Gastronomía</div><div class="exp-card-name">MAGRA</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px" class="reveal">
+      <div style="background:var(--lila);border:var(--border);border-radius:var(--radius);padding:28px 36px;display:inline-block;box-shadow:var(--shadow);max-width:500px">
+        <p style="font-family:var(--font-title);font-size:22px;letter-spacing:0.04em;margin-bottom:8px">VAMOS A GRABAR A TU LOCAL</p>
+        <p style="font-size:14px;color:rgba(39,32,33,0.65);line-height:1.6">Podés salir vos, tu equipo, o nosotros. La cámara no muerde — y el contenido sí que garpa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section id="clientes" style="padding-top:0">
+  <div class="container">
+    <div class="clientes-sticker-wrap reveal">
+      <div class="clientes-notebook sticker-note--grid">
+        <div class="notebook-holes">
+          <div class="notebook-hole"></div><div class="notebook-hole"></div><div class="notebook-hole"></div>
+          <div class="notebook-hole"></div><div class="notebook-hole"></div><div class="notebook-hole"></div>
+          <div class="notebook-hole"></div><div class="notebook-hole"></div><div class="notebook-hole"></div>
+        </div>
+        <div class="clientes-title">CLIENTES QUE CONFIARON:</div>
+        <div class="clientes-logos-grid">
+          <div class="cliente-logo-item pbl">PANZÓN</div>
+          <div class="cliente-logo-item mag">MAGRA</div>
+          <div class="cliente-logo-item nin">Nina Concept Store</div>
+          <div class="cliente-logo-item pc">RC. Perfumería</div>
+          <div class="cliente-logo-item mda">muy de Arriba</div>
+          <div class="cliente-logo-item arc">ARACAMA<br/><span style="font-size:10px;letter-spacing:0.1em;opacity:0.6">PROPIEDADES</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="container">
+    <div class="nosotros-grid">
+      <div class="nosotros-left reveal">
+        <span class="pill-label" style="margin-bottom:24px">Quiénes somos</span>
+        <h2 class="headline-lg" style="margin-bottom:28px">NO SOMOS<br/>UNA AGENCIA<br/>MÁS.</h2>
+        <p class="nosotros-intro">
+          Somos <strong>Tomás y Magalí</strong>, dos personas que se juntaron porque comparten una obsesión: que el buen contenido cambia negocios.
+          <br/><br/>
+          Él desde la <strong>estrategia y el marketing</strong>. Ella desde la <strong>dirección creativa y la estética</strong>. Juntos, hacemos contenido que tiene sentido y se ve bien.
+          <br/><br/>
+          Vivimos en <strong>Canning</strong>, conocemos las marcas locales y creemos en el potencial de los negocios de Zona Sur.
+        </p>
+        <div class="team-cards">
+          <div class="team-card">
+            <div class="team-avatar" style="background:var(--lime)">T</div>
+            <div>
+              <div class="team-name">TOMÁS</div>
+              <div class="team-role">Estrategia & Marketing</div>
+              <div class="team-bio">Mente analítica con obsesión por los resultados. Diseña la estrategia, mide el impacto y siempre tiene los ojos en los números que importan.</div>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar" style="background:var(--pink)">M</div>
+            <div>
+              <div class="team-name">MAGALÍ</div>
+              <div class="team-role">Dirección Creativa</div>
+              <div class="team-bio">Ojo para la estética, oído para la marca. Transforma ideas en visual stories que detienen el scroll y conectan de verdad.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nosotros-right reveal reveal-d2">
+        <div class="nosotros-speech">
+          <div class="nosotros-quote">
+            "No trabajamos <strong>para</strong> las marcas. Trabajamos <strong>con</strong> ellas. Nos metemos en el negocio, entendemos el cliente y creamos contenido que tiene sentido de verdad."
+          </div>
+        </div>
+        <div style="margin-top:48px;font-size:13px;font-weight:600;letter-spacing:0.06em;opacity:0.45;text-transform:uppercase">— Tomás, co-founder</div>
+        <div class="nosotros-stats">
+          <div class="nosotros-stat">
+            <div class="nosotros-stat-num">6+</div>
+            <div class="nosotros-stat-label">Marcas activas en zona sur</div>
+          </div>
+          <div class="nosotros-stat">
+            <div class="nosotros-stat-num">100%</div>
+            <div class="nosotros-stat-label">Contenido original y estratégico</div>
+          </div>
+          <div class="nosotros-stat">
+            <div class="nosotros-stat-num">2</div>
+            <div class="nosotros-stat-label">Personas detrás de cada pieza</div>
+          </div>
+          <div class="nosotros-stat">
+            <div class="nosotros-stat-num">0</div>
+            <div class="nosotros-stat-label">Relleno sin intención</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VS / DIFERENCIAL -->
+<section id="diferencial">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom:48px">
+      <span class="pill-label pill-label--lime" style="margin-bottom:24px">Por qué GARPA</span>
+      <h2 class="headline-lg">GARPA VS<br/>EL RESTO.</h2>
+    </div>
+    <div class="vs-wrap reveal">
+      <div class="vs-col vs-col--left">
+        <div class="vs-col-header">
+          <span class="vs-label">Otras agencias</span>
+          <span class="vs-badge vs-badge--left">❌ Sin GARPA</span>
+        </div>
+        <div class="vs-list">
+          <div class="vs-item"><span class="vs-item-icon">✗</span><span class="vs-item-text--left">Contenido genérico sin estrategia</span></div>
+          <div class="vs-item"><span class="vs-item-icon">✗</span><span class="vs-item-text--left">No conocen tu nicho ni tu competencia</span></div>
+          <div class="vs-item"><span class="vs-item-icon">✗</span><span class="vs-item-text--left">Entregas tardías e incumplimientos</span></div>
+          <div class="vs-item"><span class="vs-item-icon">✗</span><span class="vs-item-text--left">No miden resultados ni ajustan</span></div>
+          <div class="vs-item"><span class="vs-item-icon">✗</span><span class="vs-item-text--left">Comunicación difícil y respuestas lentas</span></div>
+          <div class="vs-item"><span class="vs-item-icon">✗</span><span class="vs-item-text--left">Se enfoca solo en el contenido, no en el negocio</span></div>
+        </div>
+      </div>
+      <div class="vs-col vs-col--right">
+        <div class="vs-col-header">
+          <span class="vs-label">Con GARPA</span>
+          <span class="vs-badge vs-badge--right">✓ GARPA</span>
+        </div>
+        <div class="vs-list">
+          <div class="vs-item"><span class="vs-item-icon">✓</span><span>Estrategia personalizada para tu marca</span></div>
+          <div class="vs-item"><span class="vs-item-icon">✓</span><span>Research de nicho y análisis de competencia</span></div>
+          <div class="vs-item"><span class="vs-item-icon">✓</span><span>Calendario fijo y entregas en tiempo y forma</span></div>
+          <div class="vs-item"><span class="vs-item-icon">✓</span><span>Seguimiento de métricas y optimización continua</span></div>
+          <div class="vs-item"><span class="vs-item-icon">✓</span><span>Comunicación directa y ágil con tu equipo</span></div>
+          <div class="vs-item"><span class="vs-item-icon">✓</span><span>Pensamos en tus objetivos de negocio siempre</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="pill-label" style="margin-bottom:24px">Preguntas frecuentes</span>
+      <h2 class="headline-lg">TODO LO QUE<br/>QUERÍAS SABER.</h2>
+    </div>
+    <div class="faq-grid reveal">
+      <div class="faq-card">
+        <div class="faq-q">¿Trabajan solo en Canning o también en otras zonas? <span class="faq-toggle">+</span></div>
+        <div class="faq-a">Tenemos base en Canning y atendemos toda la Zona Sur del Gran Buenos Aires. También trabajamos de forma remota con marcas de todo el país cuando el proyecto lo permite.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">¿Cuánto tarda en estar listo el primer contenido? <span class="faq-toggle">+</span></div>
+        <div class="faq-a">Desde la primera reunión hasta el primer contenido publicado, el proceso toma entre 2 y 3 semanas. Incluye estrategia, preproducción, grabación y edición.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">¿Tienen que salir los dueños del negocio en los videos? <span class="faq-toggle">+</span></div>
+        <div class="faq-a">¡Para nada! Podés salir vos, tu equipo, o el contenido puede ser sin personas (producto, espacio, ambiente). Lo definimos juntos según tu marca y comodidad.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">¿Cómo es el proceso de pago? <span class="faq-toggle">+</span></div>
+        <div class="faq-a">Trabajamos con un adelanto del 50% al inicio de cada mes y el 50% restante contra entrega del contenido. Transferencia bancaria o Mercado Pago.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">¿Qué pasa si no me gusta el resultado? <span class="faq-toggle">+</span></div>
+        <div class="faq-a">Incluimos rondas de correcciones en todos nuestros paquetes. Si el resultado no cumple lo acordado en el brief, lo rehacemos hasta que quede perfecto.</div>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">¿Qué incluye exactamente cada pack? <span class="faq-toggle">+</span></div>
+        <div class="faq-a">Cada pack incluye estrategia de contenido, calendario mensual, producción audiovisual, edición y entrega en formatos optimizados. Los detalles varían según el pack que elijas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-bg-text">GARPA</div>
+  <div class="container cta-inner">
+    <h2 class="headline-xl cta-headline reveal">
+      ¿LISTO PARA<br/>CONTENIDO QUE <span class="lime-block">GARPA</span>?
+    </h2>
+    <p class="cta-sub reveal">Sin compromisos. Una charla de 20 minutos para ver si podemos ayudarte.</p>
+    <div class="cta-buttons reveal">
+      <a href="https://wa.me/5491133574866?text=Hola!%20Quiero%20saber%20más%20sobre%20Garpa." class="btn btn-lime btn-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#272021"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Hablemos por WhatsApp
+      </a>
+    </div>
+    <p class="cta-note reveal">Respondemos en menos de 24hs · Sin compromiso · 100% gratis</p>
+    <div class="cta-clients-bar reveal">
+      <span class="cta-client-pill"><span class="cta-client-dot"></span>Panzón</span>
+      <span class="cta-client-pill"><span class="cta-client-dot"></span>Nina Store</span>
+      <span class="cta-client-pill"><span class="cta-client-dot"></span>Aracama</span>
+      <span class="cta-client-pill"><span class="cta-client-dot"></span>Magra</span>
+      <span class="cta-client-pill"><span class="cta-client-dot"></span>RC. Perfumería</span>
+      <span class="cta-client-pill"><span class="cta-client-dot"></span>Muy de Arriba</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">© 2025 GARPA · Contenido que garpa · Canning, Buenos Aires</div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/garpa.contenido" target="_blank">Instagram</a>
+        <a href="https://wa.me/5491133574866">WhatsApp</a>
+        <a href="mailto:hola@garpa.com.ar">Email</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-card').forEach(card => {
+    card.querySelector('.faq-q').addEventListener('click', () => {
+      card.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
